@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_website_form_inherit_seq" model="ir.ui.view">
+        <field name="name">website.form.inherit.seq</field>
+        <field name="model">website</field>
+        <field name="inherit_id" ref="website.view_website_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="sale_order_sequence_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
