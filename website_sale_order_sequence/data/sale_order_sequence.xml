@@ -1,0 +1,28 @@
+<odoo>
+    <!-- Ecumaster.it Orders -->
+    <record id="seq_sale_order_ecumaster" model="ir.sequence">
+        <field name="name">Sale Order Ecumaster</field>
+        <field name="code">sale.order.ecumaster</field>
+        <field name="prefix">SE</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Acme Speedwork -->
+    <record id="seq_sale_order_acme_speedwork" model="ir.sequence">
+        <field name="name">Sale Order Acme Speedwork</field>
+        <field name="code">sale.order.acme_speedwork</field>
+        <field name="prefix">AS</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Acme Racing -->
+    <record id="seq_sale_order_acme_racing" model="ir.sequence">
+        <field name="name">Sale Order Acme Racing</field>
+        <field name="code">sale.order.acme_racing</field>
+        <field name="prefix">AR</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
