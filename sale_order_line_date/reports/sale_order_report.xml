@@ -1,0 +1,28 @@
+<odoo>
+
+    <template
+        id="report_saleorder_document_commitment_date"
+        inherit_id="sale.report_saleorder_document"
+    >
+
+
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th class="text-start">
+                Commitment Date
+            </th>
+        </xpath>
+
+        <xpath expr="//tr[@name='tr_product']/td[@name='td_product_name']" position="after">
+            <td class="text-start">
+                <t t-if="line.commitment_date">
+                    <span
+                        t-field="line.commitment_date"
+                        t-options="{'widget': 'date'}"
+                    />
+                </t>
+            </td>
+        </xpath>
+
+    </template>
+
+</odoo>
