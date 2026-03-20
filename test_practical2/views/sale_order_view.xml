@@ -1,0 +1,18 @@
+<record id="view_users_approval_groups" model="ir.ui.view">
+    <field name="name">res.users.approval.groups</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//div[@name='sales']" position="inside">
+            <div class="o_setting_box mt8">
+                <b>Discount Approval Levels</b>
+            </div>
+            <field name="in_group_test_practical2_group_sale_approval_level1"
+                   string="Level 1 Approver"/>
+            <field name="in_group_test_practical2_group_sale_approval_level2"
+                   string="Level 2 Approver"/>
+            <field name="in_group_test_practical2_group_sale_approval_level3"
+                   string="Level 3 Approver"/>
+        </xpath>
+    </field>
+</record>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="mail_template_approval_level1" model="mail.template">
+        <field name="name">Sale Order – Discount Approval Request (Level 1)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Action Required: Sale Order {{ object.name }} – Level 1 Discount Approval</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #875A7B;">Discount Approval Required – Level 1</h2>
+    <p>Dear {{ ctx.get('approver_name', 'Approver') }},</p>
+    <p>
+        Sale Order <strong>{{ object.name }}</strong> for customer
+        <strong>{{ object.partner_id.name }}</strong> requires your approval
+        because it contains a discount of
+        <strong>{{ '%.2f' % object.max_line_discount }}%</strong>
+        which exceeds the configured threshold.
+    </p>
+    <table style="width:100%; border-collapse: collapse; margin: 16px 0;">
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.name }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Customer</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.partner_id.name }}</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order Total</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.currency_id.symbol }} {{ '%.2f' % object.amount_total }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Max Discount Applied</strong></td>
+            <td style="padding:8px; border:1px solid #ddd; color:#e74c3c;">{{ '%.2f' % object.max_line_discount }}%</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Approval Stage</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">Level 1 of 3</td>
+        </tr>
+    </table>
+    <p>Please log in to Odoo and open the sale order to <strong>Approve</strong> or <strong>Refuse</strong> it.</p>
+    <p style="color:#888; font-size:12px;">This is an automated notification from the Sales Discount Approval workflow.</p>
+</div>
+        ]]></field>
+        <field name="email_from">{{ (object.company_id.email or object.env.user.email) }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_approval_level2" model="mail.template">
+        <field name="name">Sale Order – Discount Approval Request (Level 2)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Action Required: Sale Order {{ object.name }} – Level 2 Discount Approval</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #875A7B;">Discount Approval Required – Level 2</h2>
+    <p>Dear {{ ctx.get('approver_name', 'Approver') }},</p>
+    <p>
+        Sale Order <strong>{{ object.name }}</strong> for customer
+        <strong>{{ object.partner_id.name }}</strong> has been approved at Level 1
+        and now requires your Level 2 approval.
+        The order contains a discount of <strong>{{ '%.2f' % object.max_line_discount }}%</strong>.
+    </p>
+    <table style="width:100%; border-collapse: collapse; margin: 16px 0;">
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.name }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Customer</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.partner_id.name }}</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order Total</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.currency_id.symbol }} {{ '%.2f' % object.amount_total }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Max Discount Applied</strong></td>
+            <td style="padding:8px; border:1px solid #ddd; color:#e74c3c;">{{ '%.2f' % object.max_line_discount }}%</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Approval Stage</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">Level 2 of 3</td>
+        </tr>
+    </table>
+    <p>Please log in to Odoo and open the sale order to <strong>Approve</strong> or <strong>Refuse</strong> it.</p>
+    <p style="color:#888; font-size:12px;">This is an automated notification from the Sales Discount Approval workflow.</p>
+</div>
+        ]]></field>
+        <field name="email_from">{{ (object.company_id.email or object.env.user.email) }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_approval_level3" model="mail.template">
+        <field name="name">Sale Order – Discount Approval Request (Level 3)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Action Required: Sale Order {{ object.name }} – Level 3 (Final) Discount Approval</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #875A7B;">Discount Approval Required – Level 3 (Final)</h2>
+    <p>Dear {{ ctx.get('approver_name', 'Approver') }},</p>
+    <p>
+        Sale Order <strong>{{ object.name }}</strong> for customer
+        <strong>{{ object.partner_id.name }}</strong> has been approved at Levels 1 and 2.
+        Your final Level 3 approval is now required to confirm the order.
+        The order contains a discount of <strong>{{ '%.2f' % object.max_line_discount }}%</strong>.
+    </p>
+    <table style="width:100%; border-collapse: collapse; margin: 16px 0;">
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.name }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Customer</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.partner_id.name }}</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Order Total</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">{{ object.currency_id.symbol }} {{ '%.2f' % object.amount_total }}</td>
+        </tr>
+        <tr>
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Max Discount Applied</strong></td>
+            <td style="padding:8px; border:1px solid #ddd; color:#e74c3c;">{{ '%.2f' % object.max_line_discount }}%</td>
+        </tr>
+        <tr style="background:#f5f5f5;">
+            <td style="padding:8px; border:1px solid #ddd;"><strong>Approval Stage</strong></td>
+            <td style="padding:8px; border:1px solid #ddd;">Level 3 of 3 (Final)</td>
+        </tr>
+    </table>
+    <p>Please log in to Odoo and open the sale order to <strong>Approve</strong> or <strong>Refuse</strong> it.</p>
+    <p style="color:#888; font-size:12px;">This is an automated notification from the Sales Discount Approval workflow.</p>
+</div>
+        ]]></field>
+        <field name="email_from">{{ (object.company_id.email or object.env.user.email) }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

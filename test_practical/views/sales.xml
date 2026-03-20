@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_line_category_field" model="ir.ui.view">
+        <field name="name">sale.order.line.category.field</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']"
+                   position="after">
+                <field name="product_category_type"
+                       string="Category"
+                       widget="select"
+                       optional="show"/>
+            </xpath>
+
+            <!-- Split button in the form header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_split_by_category"
+                        type="object"
+                        string="Split by Category"
+                        class="btn-secondary"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
